@@ -1,8 +1,10 @@
+using System.Collections.ObjectModel;
+
 namespace KatalogMobilny;
 
 public partial class ProductListPage : ContentPage
 {
-	private List<Produkt> produkty = new List<Produkt>
+	private ObservableCollection<Produkt> produkty = new ObservableCollection<Produkt>
     {
         new Produkt("Procesor AMD Ryzen 5", 899, "Procesory", 4),
         new Produkt("Karta graficzna RTX 4060", 1649, "Karty graficzne", 0),
