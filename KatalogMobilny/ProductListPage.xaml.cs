@@ -1,3 +1,4 @@
+
 using System.Collections.ObjectModel;
 
 namespace KatalogMobilny;
@@ -45,5 +46,22 @@ public partial class ProductListPage : ContentPage
     private void RefreshCounter()
     {
         ProductCountLabel.Text = $"Produktów: {produkty.Count}";    
+    }
+
+    private void RemoveProduct(object sender, EventArgs e)
+    {
+        //jeżeli zaznaczona pozycja jest instancja klasy produkt
+        if(ProductCollectionView.SelectedItem is Produkt selectedProduct)
+        {
+            //możemy ją usunąć z ObservableCollection
+            produkty.Remove(selectedProduct);
+            RefreshCounter();          
+        }
+        else
+        {
+            //jeżeli nie to wyswietlmy stosowny komunikat
+            //DisplayAlert jest przestarzały ale na ten jeden raz zostanie
+            DisplayAlert("Usuń", "Najpierw wybierz produkt z listy", "OK");
+        }     
     }
 }
