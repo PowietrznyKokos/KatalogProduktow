@@ -9,7 +9,7 @@ public partial class NewProductPage : ContentPage
         InitializeComponent();
 	}
 
-    private void NowyProdukt_Clicked(object sender, EventArgs e)
+    private void NowyProdukt_Clicked(object? sender, EventArgs e)
     {
 		//licznik++;
 		//EtykietaWyniku.Text = $"Kliknięto {licznik} razy";
@@ -49,20 +49,20 @@ public partial class NewProductPage : ContentPage
             $"kategoria: {KategoriaPicker.SelectedItem}, wartość: {wartosc}";
     }
 
-    private void NazwaEntry_TextChanged(object sender, TextChangedEventArgs e)
+    private void NazwaEntry_TextChanged(object? sender, TextChangedEventArgs e)
     {
         string tekst = NazwaEntry.Text;
         int iloscZnakow = tekst.Length;
         EtykietaWyniku.Text = $"Nazwa ma {iloscZnakow} znaków";
     }
     //TODO: oprogramuj drugi guzik w taki sposób żeby resetował licznik i wyświetlał w etykiecie "Kliknięto 0 razy"
-    private void Reset_Clicked(object sender, EventArgs e)
+    private void Reset_Clicked(object? sender, EventArgs e)
     {
         licznik = 0;
         EtykietaWyniku.Text = $"Kliknięto {licznik} razy";
     }
 
-    private void AvailableSwitch_Toggled(object sender, ToggledEventArgs e)
+    private void AvailableSwitch_Toggled(object? sender, ToggledEventArgs e)
     {
         if(AvailableSwitch.IsToggled)
         {
@@ -74,15 +74,15 @@ public partial class NewProductPage : ContentPage
         }
     }
 
-    private void KategoriaPicker_SelectedIndexChanged(object sender, EventArgs e)
+    private void KategoriaPicker_SelectedIndexChanged(object? sender, EventArgs e)
     {
         EtykietaWyniku.Text = $"Wybrano kategorię: {KategoriaPicker.SelectedItem}";
     }
 
-    private void CenaEntry_TextChanged(object sender, TextChangedEventArgs e)
+    private void CenaEntry_TextChanged(object? sender, TextChangedEventArgs e)
     {
         //jeśli chcielibyście wiedzieć który elementy wysłał zdarzenie
-        Entry s = (Entry)sender;
+        if (sender is not Entry s) return; //sender może być null, więc sprawdzamy typ zamiast rzutować
         if(double.TryParse(s.Text, out double wartosc))
         {
             //nie wiem czy to cena czy ilosc ale sprawdze czy jest ujemna

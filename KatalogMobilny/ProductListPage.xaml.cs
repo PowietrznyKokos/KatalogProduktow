@@ -19,7 +19,7 @@ public partial class ProductListPage : ContentPage
         ProductCountLabel.Text = $"Produktów: {produkty.Count}";
     }
 
-    private /*async*/ void ProductSelected(object sender, SelectionChangedEventArgs e)
+    private /*async*/ void ProductSelected(object? sender, SelectionChangedEventArgs e)
     {
         //if(e.CurrentSelection.FirstOrDefault() is Produkt selectedProduct)
         //{
@@ -37,7 +37,7 @@ public partial class ProductListPage : ContentPage
         }
     }
 
-    private void AddProduct(object sender, EventArgs e)
+    private void AddProduct(object? sender, EventArgs e)
     {
         int licznik = produkty.Count + 1;
         produkty.Add(new Produkt($"Nowy produkt {licznik}", 0, "Kategoria", 0));
@@ -48,7 +48,7 @@ public partial class ProductListPage : ContentPage
         ProductCountLabel.Text = $"Produktów: {produkty.Count}";    
     }
 
-    private void RemoveProduct(object sender, EventArgs e)
+    private async void RemoveProduct(object? sender, EventArgs e)
     {
         //jeżeli zaznaczona pozycja jest instancja klasy produkt
         if(ProductCollectionView.SelectedItem is Produkt selectedProduct)
@@ -60,8 +60,7 @@ public partial class ProductListPage : ContentPage
         else
         {
             //jeżeli nie to wyswietlmy stosowny komunikat
-            //DisplayAlert jest przestarzały ale na ten jeden raz zostanie
-            DisplayAlert("Usuń", "Najpierw wybierz produkt z listy", "OK");
+            await DisplayAlertAsync("Usuń", "Najpierw wybierz produkt z listy", "OK");
         }     
     }
 }
